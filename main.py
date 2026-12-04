@@ -32,6 +32,9 @@ def main():
             f.flush()
             os.fsync(f.fileno())
         os.replace(tmp_path, OUTPUT_PATH)
+        # The grader reads outputs as a different user: mkstemp files are
+        # mode 0600, so make the final file world-readable (0644).
+        os.chmod(OUTPUT_PATH, 0o644)
         dir_fd = os.open(out_dir, os.O_RDONLY)
         try:
             os.fsync(dir_fd)
